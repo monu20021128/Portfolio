@@ -78,6 +78,7 @@ form.addEventListener('submit', async (e) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      signal: AbortSignal.timeout(30000), // never leave the visitor on "Sending…"
     });
     const data = await res.json();
     // the service returns success as a string
